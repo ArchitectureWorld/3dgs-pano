@@ -1,103 +1,90 @@
 ---
 schema: architectureworld/gs-intelligence/v1
-window_start_utc: 2026-12-28T09:09:04Z
-window_end_utc: 2026-12-29T08:58:46Z
-generated_at_utc: 2026-12-29T08:58:46Z
-item_count: 76
+window_start_utc: 2026-12-29T08:58:46Z
+window_end_utc: 2026-12-30T08:52:49Z
+generated_at_utc: 2026-12-30T08:52:49Z
+item_count: 75
 ---
 
-# Gaussian Splatting（GS/3DGS）技术情报｜2026-12-29
+# Gaussian Splatting（GS/3DGS）技术情报｜2026-12-30
 
-**统计窗口：** 2026-12-28T09:09:04Z — 2026-12-29T08:58:46Z  
+**统计窗口：** 2026-12-29T08:58:46Z — 2026-12-30T08:52:49Z  
 **运行方式：** 每日自动增量；如发生停跑，则从上一份报告末端连续补齐，不丢失中间日期。
 
 ## 执行摘要
 
-本轮保留 **76** 项去重后的有效线索：真正新增论文 **4** 项、实质论文修订 **1** 项、代码/版本/项目更新 **70** 项。
+本轮保留 **75** 项去重后的有效线索：真正新增论文 **1** 项、实质论文修订 **4** 项、代码/版本/项目更新 **69** 项。
 排序优先级为原始论文与正式发布，其次是实质代码更新；媒体与社区转发不会压过原始来源。
 
 ## 今日最重要的5项更新
 
 | 排名 | 内容 | 类型 | 来源 | 成熟度 | 工程优先级 |
 |---:|---|---|---|---|---|
-| 1 | [SemChartGS: Semantic Chart-Conditioned Reconstruction of Textured Mesh Assets from Gaussian Splatting](https://arxiv.org/abs/2612.44729v1) | 真正新增 | arXiv | R1/E0 | P0 |
-| 2 | [SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds](https://arxiv.org/abs/2612.45159v1) | 真正新增 | arXiv | R1/E0 | P0 |
-| 3 | [Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second](https://arxiv.org/abs/2612.45186v1) | 真正新增 | arXiv | R1/E0 | P0 |
-| 4 | [PanoFix: Scaffold-Conditioned Restoration for Poisson-Rendered Panoramas](https://arxiv.org/abs/2612.44574v1) | 真正新增 | arXiv | R1/E0 | P0 |
-| 5 | [4DSurf: High-Fidelity Dynamic Scene Surface Reconstruction](https://arxiv.org/abs/2603.28064v3) | 实质修订 | arXiv | R2/E0 | P1 |
+| 1 | [Imagine a World with an Evolving Panoramic Memory](https://arxiv.org/abs/2612.47188v1) | 真正新增 | arXiv | R1/E0 | P0 |
+| 2 | [PanopticQuery: Unified Query-Time Reasoning for 4D Scenes](https://arxiv.org/abs/2604.05638v2) | 实质修订 | arXiv | R2/E0 | P1 |
+| 3 | [Characterizing Detectability in 3DGS Poisoning: A Stage-wise Benchmark](https://arxiv.org/abs/2606.03499v2) | 实质修订 | arXiv | R2/E0 | P1 |
+| 4 | [DIP-GS: Deep Image Prior For Gaussian Splatting Sparse View Recovery](https://arxiv.org/abs/2508.07372v3) | 实质修订 | arXiv | R2/E0 | P1 |
+| 5 | [OmniRaindrop: A Comprehensive Benchmark for Dual-Focused Raindrop Removal under Day and Night Scenes](https://arxiv.org/abs/2510.17719v4) | 实质修订 | arXiv | R2/E0 | P1 |
 
 ## 分类详述
 
-### [SemChartGS: Semantic Chart-Conditioned Reconstruction of Textured Mesh Assets from Gaussian Splatting](https://arxiv.org/abs/2612.44729v1)
+### [PanopticQuery: Unified Query-Time Reasoning for 4D Scenes](https://arxiv.org/abs/2604.05638v2)
 
 - **主题：** 训练与优化
 - **来源：** arXiv
-- **发布时间/更新时间：** 2026-12-28T12:11:57Z
-- **更新判定：** 真正新增
-- **核心内容：** Gaussian Splatting enables high-quality novel-view synthesis, but its unconnected primitives lack the face connectivity, UV coordinates, and texture maps required by standard mesh assets. Existing Gaussian-to-mesh methods recover increasingly accurate surfaces but do not jointly address compact, regular tessellation, UV parameterization, and explicit textures. This limitation stems from handling geometry, topology, UVs, and appearance separately, without a shared structure linking Gaussian evidence to mesh faces and texture domains. We therefore present SemChartGS, which reconstructs UV-textured mesh assets from calibrated multi-view images using a trained Gaussian Splatting representation. Our key insight is to organize Gaussian geometry and semantic features into semantically guided surface charts shared by mesh refinement and UV parameterization. Building on this shared representation, our chart-conditioned mesh refinement jointly optimizes geometry and topology under multi-view an…
-- **成熟度：** R1/E0
-- **是否开源：** 代码状态待核验
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
-- **论文原文：** https://arxiv.org/pdf/2612.44729v1
-
-### [SPARSE: Training-Free Splat Pruning And Merging with Ray and Spatial Error Bounds](https://arxiv.org/abs/2612.45159v1)
-
-- **主题：** 训练与优化
-- **来源：** arXiv
-- **发布时间/更新时间：** 2026-12-28T17:05:15Z
-- **更新判定：** 真正新增
-- **核心内容：** Reducing a trained 3D Gaussian Splatting (3DGS) scene to a deployment budget requires two decisions: which primitives contribute little to the chosen views, and which visible neighbors can be represented together. Pruning and merging address these two redundancies, but neither alone preserves quality across scenes at small budgets. We relate both operations to rendering error through bounds on changes in the opacity and color fields. A single removal changes each pixel channel by at most its blending weight. For merging, moment matching minimizes the KL shape term of a spatial field bound. These observations motivate SPARSE, which first prunes low-contribution primitives to a count derived from blending-weight coverage, then merges neighboring survivors into moment-matched Gaussians. Given a trained scene, target camera poses and intrinsics, and a primitive budget, SPARSE produces a reduced scene without images or fine-tuning. At 10 % of the original primitives on 3DGS-MCMC scenes, SP…
-- **成熟度：** R1/E0
-- **是否开源：** 代码状态待核验
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
-- **论文原文：** https://arxiv.org/pdf/2612.45159v1
-
-### [Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second](https://arxiv.org/abs/2612.45186v1)
-
-- **主题：** 训练与优化
-- **来源：** arXiv
-- **发布时间/更新时间：** 2026-12-28T17:22:37Z
-- **更新判定：** 真正新增
-- **核心内容：** Training a 3D Gaussian Splatting model now takes less than a second, but computing the camera poses it needs still takes minutes. We present a structure-from-motion system in which almost all computation, from decoding the photos to bundle adjustment, runs in large batches on one GPU. It uses classical components and no learned ones: SIFT, pair selection by votes of coarse features, the 5-point algorithm, rotation averaging, convex position estimation and dense Schur-complement bundle adjustment. On the nine scenes of Mip-NeRF~360, it computes the poses from the photo files in 0.42 s on average on an RTX~4090. Combined with InstantGS, it turns photo files into a trained model in 0.95 s on average over 13 standard scenes, or in 1.81 s with a setting that gives higher quality. This is much faster than existing methods. Code: https://github.com/harryzhangzhx/FlashSfM
-- **成熟度：** R1/E0
-- **是否开源：** 代码状态待核验
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
-- **论文原文：** https://arxiv.org/pdf/2612.45186v1
-
-### [PanoFix: Scaffold-Conditioned Restoration for Poisson-Rendered Panoramas](https://arxiv.org/abs/2612.44574v1)
-
-- **主题：** 训练与优化
-- **来源：** arXiv
-- **发布时间/更新时间：** 2026-12-28T10:01:32Z
-- **更新判定：** 真正新增
-- **核心内容：** Sparse panoramic RGB-D capture enables efficient indoor scene digitization from only a few stations, yet the resulting 3D assets often fail to produce photorealistic novel-view renderings. Existing diffusion-based methods initialize generation from corrupted renderings, creating an inherent trade-off: preserving the rendering retains its artifacts, whereas stronger noising destroys useful target-aligned structure. We present PanoFix, which generates target panoramas from noise while using degraded renderings as spatial conditions rather than as generative initializations. To resolve the geometric challenges of panoramic scaffold conditioning, we introduce panorama-aware Plücker conditioning to model spherical cross-view geometry and camera relationships, together with a Target-Aligned Cue Adapter (TACA) that injects spatially aligned scaffold information. To support this reconstruction-restoration setting, we construct over 90,000 degraded-reference-target triplets from 9,000 RealSee3…
-- **成熟度：** R1/E0
-- **是否开源：** 代码状态待核验
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
-- **论文原文：** https://arxiv.org/pdf/2612.44574v1
-
-### [4DSurf: High-Fidelity Dynamic Scene Surface Reconstruction](https://arxiv.org/abs/2603.28064v3)
-
-- **主题：** 训练与优化
-- **来源：** arXiv
-- **发布时间/更新时间：** 2026-12-28T16:39:38Z
+- **发布时间/更新时间：** 2026-12-29T16:30:39Z
 - **更新判定：** 实质修订
-- **核心内容：** This paper addresses the problem of dynamic scene surface reconstruction using Gaussian Splatting (GS), aiming to recover temporally consistent geometry. While existing GS-based dynamic surface reconstruction methods can yield superior reconstruction, they are typically limited to either a single object or objects with only small deformations, struggling to maintain temporally consistent surface reconstruction of large deformations over time. We propose ``\textit{4DSurf}'', a novel and unified framework for generic dynamic surface reconstruction that does not require specifying the number or types of objects in the scene, can handle large surface deformations and temporal inconsistency in reconstruction. The key innovation of our framework is the introduction of Gaussian deformations induced Signed Distance Function Flow Regularization that constrains the motion of Gaussians to align with the evolving surface. To handle large deformations, we introduce an Overlapping Segment Partition…
+- **核心内容：** Understanding dynamic 4D environments through natural language queries requires not only accurate scene reconstruction but also robust semantic grounding across space, time, and viewpoints. While recent methods using neural representations have advanced 4D reconstruction, they remain limited in contextual reasoning, especially for complex semantics such as interactions, temporal actions, and spatial relations. A key challenge lies in transforming noisy, view-dependent predictions into globally consistent 4D interpretations. We introduce PanopticQuery, a framework for unified query-time reasoning in 4D scenes. Our approach builds on 4D Gaussian Splatting for high-fidelity dynamic reconstruction and introduces a multi-view semantic consensus mechanism that grounds natural language queries by aggregating 2D semantic predictions across multiple views and time frames. This process filters inconsistent outputs, enforces geometric consistency, and lifts 2D semantics into structured 4D ground…
 - **成熟度：** R2/E0
 - **是否开源：** 代码状态待核验
 - **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
 - **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
-- **论文原文：** https://arxiv.org/pdf/2603.28064v3
+- **论文原文：** https://arxiv.org/pdf/2604.05638v2
+
+### [Characterizing Detectability in 3DGS Poisoning: A Stage-wise Benchmark](https://arxiv.org/abs/2606.03499v2)
+
+- **主题：** 训练与优化
+- **来源：** arXiv
+- **发布时间/更新时间：** 2026-12-29T14:48:41Z
+- **更新判定：** 实质修订
+- **核心内容：** 3D Gaussian Splatting (3DGS) has rapidly emerged as a leading representation for real-time novel view synthesis, but recent work shows it is vulnerable to diverse poisoning attacks, including illusory object injection, computation cost amplification, and post hoc model watermarking. Despite this expanding threat surface, existing studies focus mainly on attack success, while defense and detection remain underexplored. From a detection perspective, a key challenge and opportunity arise from the multi-stage nature of the 3DGS reconstruction pipeline, which produces heterogeneous intermediate representations. Forensic signals for detecting poisoning are inherently stage dependent: an attack introduced at one stage may produce signals that emerge only at later stages. This motivates a stage-wise view of detectability that goes beyond single-stage evaluation. We introduce Poison-3DGS, a benchmark for stage-wise characterization of poisoning detection in 3DGS. It exposes stage-specific arti…
+- **成熟度：** R2/E0
+- **是否开源：** 代码状态待核验
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
+- **论文原文：** https://arxiv.org/pdf/2606.03499v2
+
+### [DIP-GS: Deep Image Prior For Gaussian Splatting Sparse View Recovery](https://arxiv.org/abs/2508.07372v3)
+
+- **主题：** 训练与优化
+- **来源：** arXiv
+- **发布时间/更新时间：** 2026-12-29T10:24:34Z
+- **更新判定：** 实质修订
+- **核心内容：** 3D Gaussian Splatting (3DGS) produces high-quality reconstructions with real-time rendering, but struggles in sparse-view settings: it fits the few input views without recovering the correct geometry, causing artifacts from novel viewpoints. We propose DIP-GS, which generates the Gaussians with Deep Image Prior (DIP) networks instead of optimizing them directly. DIP-GS organizes the Gaussians in a ray-aligned layered structure, where each camera ray of a set of anchor views holds a small stack of Gaussians at increasing depths, and convolutional networks generate all their attributes. Their inductive bias acts directly on scene geometry, favoring coherent depth and appearance across neighboring rays. DIP-GS operates either without any pretrained model or with pretrained priors that complement its architectural prior, and extends to 4D reconstruction of dynamic scenes. It achieves state-of-the-art PSNR on most static benchmarks and outperforms prior methods on dynamic scenes, while pro…
+- **成熟度：** R2/E0
+- **是否开源：** 代码状态待核验
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
+- **论文原文：** https://arxiv.org/pdf/2508.07372v3
+
+### [OmniRaindrop: A Comprehensive Benchmark for Dual-Focused Raindrop Removal under Day and Night Scenes](https://arxiv.org/abs/2510.17719v4)
+
+- **主题：** 训练与优化
+- **来源：** arXiv
+- **发布时间/更新时间：** 2026-12-29T17:29:52Z
+- **更新判定：** 实质修订
+- **核心内容：** Adherent raindrops on camera lenses are a pervasive source of real-world image degradation, undermining outdoor visual perception for downstream applications such as robotics and 3D scene reconstruction. However, most existing raindrop datasets and methods target only background-focused 2D images, overlooking the equally common raindrop-focused case and the impact of raindrops on 3D scene reconstruction. Moreover, they are almost exclusively daytime, lacking the complex artificial lighting and reflections of nighttime raindrop scenes. To address these issues, we introduce OmniRaindrop, a real-world dataset and benchmark that jointly evaluates 2D raindrop removal and 3D scene reconstruction across raindrop-focused and background-focused captures, under both daytime and nighttime conditions. OmniRaindrop provides spatially aligned raindrop-focused, background-focused, and rain-free ground-truth image sets: a 2D subset of 15,186 aligned pairs/triplets and a 3D subset of 40 real-world sce…
+- **成熟度：** R2/E0
+- **是否开源：** 代码状态待核验
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
+- **论文原文：** https://arxiv.org/pdf/2510.17719v4
 
 ### [MrNeRF/LichtFeld-Studio](https://github.com/MrNeRF/LichtFeld-Studio)
 
 - **主题：** 训练与优化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:15:55Z
+- **发布时间/更新时间：** 2026-12-30T08:48:48Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Train, inspect, edit, automate, and export 3D Gaussian Splatting scenes from a single native application.
 - **成熟度：** E1
@@ -110,7 +97,7 @@ item_count: 76
 
 - **主题：** 训练与优化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T05:07:50Z
+- **发布时间/更新时间：** 2026-12-30T05:15:23Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Cross-vendor 3D Gaussian Splatting trainer - video to splat to mesh, Vulkan or CUDA.
 - **成熟度：** E1
@@ -123,7 +110,7 @@ item_count: 76
 
 - **主题：** 训练与优化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:11:27Z
+- **发布时间/更新时间：** 2026-12-30T04:14:52Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** State of the Art Gaussian Splat training for Apple Silicon
 - **成熟度：** E1
@@ -132,89 +119,11 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/Fabric-Project/Gossamer
 
-### [sepahead/melkor](https://github.com/sepahead/melkor)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T22:34:55Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** 3D Gaussian-splat pipelines: validates and converts scenes with loss logs.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/sepahead/melkor
-
-### [VincentChoi33/gaussian-splatting-pipeline](https://github.com/VincentChoi33/gaussian-splatting-pipeline)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:49:12Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Reproducible, quality-first pipeline from video or photos to trained and compressed Gaussian Splatting assets
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/VincentChoi33/gaussian-splatting-pipeline
-
-### [dull-bird/InstantGS-Metal](https://github.com/dull-bird/InstantGS-Metal)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:23:03Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Native clean-room 3D Gaussian Splatting training & 120Hz viewer on Apple Silicon (C++20 / Metal 3.1 / SwiftUI)
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/dull-bird/InstantGS-Metal
-
-### [lamnhuthoa/scene_reconstructor](https://github.com/lamnhuthoa/scene_reconstructor)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:14:24Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Photos to 3D without the cloud: your images, scenes and models stay on your machine. Self-hosted COLMAP + Gaussian splatting (3DGUT, Brush) on your own GPU. Plug in your own trainer or image-to-3D model with one engine.toml. Exports PLY and PBR GLB. No account needed.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/lamnhuthoa/scene_reconstructor
-
-### [KuoFengYuan/lichtfeld-capture-bridge](https://github.com/KuoFengYuan/lichtfeld-capture-bridge)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:53:28Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** LichtFeld Studio plugin for photos, videos and 360° captures, from reconstruction to Gaussian splat training.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/KuoFengYuan/lichtfeld-capture-bridge
-
-### [waynetian4-cpu/python-3dgs-training](https://github.com/waynetian4-cpu/python-3dgs-training)
-
-- **主题：** 训练与优化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T03:53:25Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** 近期活跃的GS相关仓库。
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/waynetian4-cpu/python-3dgs-training
-
 ### [ojellyneck44/splatify](https://github.com/ojellyneck44/splatify)
 
 - **主题：** 训练与优化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T19:39:27Z
+- **发布时间/更新时间：** 2026-12-30T08:07:16Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Turn a phone video into a 3D Gaussian splat and a printable 3D model. Trains on your own iPhone or computer, in the browser with WebGPU: no cloud, no app.
 - **成熟度：** E1
@@ -223,50 +132,102 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/ojellyneck44/splatify
 
-### [zju3dv/MeGAS](https://github.com/zju3dv/MeGAS)
+### [hungnguyen311299/AutoOpti3DGS](https://github.com/hungnguyen311299/AutoOpti3DGS)
+
+- **主题：** 训练与优化
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T06:45:53Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Automatic coarse-to-fine frequency modulation, based on Learnable DWT, of 3DGS input images to optimize Gaussian counts.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/hungnguyen311299/AutoOpti3DGS
+
+### [cnsdqd-dyb/gradrelay](https://github.com/cnsdqd-dyb/gradrelay)
+
+- **主题：** 训练与优化
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:36:55Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** GradRelay · Whose Gradient Moves a Gaussian? Few-Step Online Optimization for 4D Gaussian Splatting | Project website
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/cnsdqd-dyb/gradrelay
+
+### [NguyenHuuPhat2203/lens-aware-gs](https://github.com/NguyenHuuPhat2203/lens-aware-gs)
+
+- **主题：** 训练与优化
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:35:47Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Lens-aware 3D Gaussian Splatting for drone novel view synthesis: training on raw photos through a differentiable radial-distortion + vignetting camera model instead of COLMAP-undistorted images (CO3133 Deep Learning course project.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/NguyenHuuPhat2203/lens-aware-gs
+
+### [raymondlo84/dec24-train-3dgs](https://github.com/raymondlo84/dec24-train-3dgs)
+
+- **主题：** 训练与优化
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-29T23:07:52Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Interactive 3D Gaussian Splatting flythrough of a holiday train display, reconstructed from handheld 4K video (COLMAP 3.11 + Brush)
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/raymondlo84/dec24-train-3dgs
+
+### [trap-fish/3dgs-pruning-hcc](https://github.com/trap-fish/3dgs-pruning-hcc)
+
+- **主题：** 训练与优化
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-29T22:25:40Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** 近期活跃的GS相关仓库。
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合进入训练速度、显存、收敛稳定性和画质的A/B基准。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/trap-fish/3dgs-pruning-hcc
+
+### [imgengineer/splatax](https://github.com/imgengineer/splatax)
 
 - **主题：** 动态与4D
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:31:49Z
+- **发布时间/更新时间：** 2026-12-30T05:59:54Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** [ECCV 2026] MeGAS: Thermomechanical Dynamic Gaussian Splatting for Thermophysical Scene Editing
+- **核心内容：** High-performance JAX, Flax NNX, Pallas Mosaic GPU, and CuTe DSL library for differentiable Gaussian Splatting with immutable pytrees and pure functions (3DGS, 2DGS, 3DGUT, LiDAR, 4DGS)
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 可用于动态场景、Avatar、时序重建或可编辑运动表示预研。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/zju3dv/MeGAS
+- **代码仓库：** https://github.com/imgengineer/splatax
 
-### [22elix3r/TalkingHeadAvatar](https://github.com/22elix3r/TalkingHeadAvatar)
+### [ivanvoid/text2DGS](https://github.com/ivanvoid/text2DGS)
 
 - **主题：** 动态与4D
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:10:16Z
+- **发布时间/更新时间：** 2026-12-30T07:55:56Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Audio-driven 3D Gaussian Splatting talking head avatar with FLAME, VHAP tracking, HuBERT motion, TTS, and virtual camera output.
+- **核心内容：** trying to made a pipe for text to Dynamic Gaussian splatting (animations)
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 可用于动态场景、Avatar、时序重建或可编辑运动表示预研。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/22elix3r/TalkingHeadAvatar
-
-### [chanchoen/phase_reconstruction](https://github.com/chanchoen/phase_reconstruction)
-
-- **主题：** 动态与4D
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:54:33Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Fast end-to-end 3D reconstruction from images and videos using C++ and Vulkan. Structure from Motion (SfM), depth estimation, and 3D Gaussian Splatting (3DGS).
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 可用于动态场景、Avatar、时序重建或可编辑运动表示预研。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/chanchoen/phase_reconstruction
+- **代码仓库：** https://github.com/ivanvoid/text2DGS
 
 ### [l646773422/3dgs-radar](https://github.com/l646773422/3dgs-radar)
 
 - **主题：** 动态与4D
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T05:45:08Z
+- **发布时间/更新时间：** 2026-12-30T05:46:08Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Daily automated 3DGS / 4DGS research, open-source ecosystem, and engineering radar.
 - **成熟度：** E1
@@ -275,37 +236,50 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/l646773422/3dgs-radar
 
-### [Eecornwell/atlas-scanner](https://github.com/Eecornwell/atlas-scanner)
+### [mathzhuang/mobile-4dgs-demo](https://github.com/mathzhuang/mobile-4dgs-demo)
+
+- **主题：** 动态与4D
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T00:52:52Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Splat Studio | Interactive 3DGS and 4DGS scene gallery
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于动态场景、Avatar、时序重建或可编辑运动表示预研。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/mathzhuang/mobile-4dgs-demo
+
+### [Imagine a World with an Evolving Panoramic Memory](https://arxiv.org/abs/2612.47188v1)
+
+- **主题：** 压缩与轻量化
+- **来源：** arXiv
+- **发布时间/更新时间：** 2026-12-29T18:59:44Z
+- **更新判定：** 真正新增
+- **核心内容：** We present GenFusion360, a method that generates and progressively revises explorable 3D scenes through an evolving panoramic memory. This memory consists of a compact set of panoramas at distinct camera centers, preserving image-space appearance across rounds while providing broad coverage, parallax, and complementary visibility. Given unposed perspective photographs, a feed-forward model reconstructs an initial scene, whose renderings guide a diffusion model to jointly generate the panoramas. As exploration proceeds, the diffusion model jointly revises relevant panoramas and generates additional ones, allowing existing and new content to be coordinated. New input images, whether captured or edited, guide revisions to the relevant scene memory, while the retained memory provides appearance context. The same reconstruction model converts the panoramic memory into an explorable 3D Gaussian scene in a feed-forward pass. Experiments demonstrate improved novel-view quality and scene cover…
+- **成熟度：** R1/E0
+- **是否开源：** 代码状态待核验
+- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
+- **局限：** 预印本结果需等待代码、第三方复现和不同场景独立验证；自动任务不会把作者自报结果视为生产结论。
+- **论文原文：** https://arxiv.org/pdf/2612.47188v1
+
+### [WilliamLiu-1997/Gaussian-Splat-Lite](https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite)
 
 - **主题：** 压缩与轻量化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:38:06Z
+- **发布时间/更新时间：** 2026-12-29T21:01:07Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** A low cost, DIY, open source hardware and software system for capturing 3D environments using sensor fusion and a variety of capture methods including terrestrial, mobile, and SLAM in preparation for downstream processing such as 3D Gaussian Splatting and spatial intelligence tasks grounded in real-world depth using LiDAR.
+- **核心内容：** High-performance 3D Gaussian Splatting (3DGS) renderer for Three.js with WebGPU and WebGL2 support. Includes a converter to build streamable RAD or SOG scenes with multiple lods.
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Eecornwell/atlas-scanner
-
-### [jo-chemla/3dtiled-to-3dtiles](https://github.com/jo-chemla/3dtiled-to-3dtiles)
-
-- **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:52:06Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Utilities to convert HLOD tiled 3D formats (like ptc COPC, 3dgs RAD etc) to OGC-3D-tiles by reusing underlying hierarchy for faster reprocessing - purely translation of hierarchy metadata and underlying geometry)
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/jo-chemla/3dtiled-to-3dtiles
+- **代码仓库：** https://github.com/WilliamLiu-1997/Gaussian-Splat-Lite
 
 ### [OpenGWM/GWM-Elysium](https://github.com/OpenGWM/GWM-Elysium)
 
 - **主题：** 压缩与轻量化
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:28:12Z
+- **发布时间/更新时间：** 2026-12-30T04:21:44Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Official repository for GWM-Elysium-v1: An Agent-Driven Real-Time Streaming Interactive World Model (SII-OpenGWM Elysium Team).
 - **成熟度：** E1
@@ -314,89 +288,23 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/OpenGWM/GWM-Elysium
 
-### [animu-sphere/hydra-merlin](https://github.com/animu-sphere/hydra-merlin)
+### [POSTECH team compresses 3D Gaussian Splatting data by 90 percent without losing image quality](http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b34c66b3325420690a0bb318c714844&url=https%3a%2f%2fwww.dongascience.com%2fen%2fnews%2f81642&c=14942188256896688979&mkt=en-us)
 
 - **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:36:52Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** A lightweight, host-neutral raster renderer for USD Hydra, powered by Vulkan and Metal.
-- **成熟度：** E1
-- **是否开源：** 是
+- **来源：** Bing News
+- **发布时间/更新时间：** 2026-12-29T09:01:00Z
+- **更新判定：** 行业/媒体动态
+- **核心内容：** A technology has been developed that can cut the data pieces making up a three-dimensional (3D) virtual space down to one-tenth while keeping the original image quality crisp and ...
+- **成熟度：** 二次来源
+- **是否开源：** 不适用
 - **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/animu-sphere/hydra-merlin
-
-### [Zhihao-Lai/3dgs-full-assets-outdoor](https://github.com/Zhihao-Lai/3dgs-full-assets-outdoor)
-
-- **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:07:42Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Full-resolution outdoor Gaussian streaming assets
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Zhihao-Lai/3dgs-full-assets-outdoor
-
-### [Zhihao-Lai/3dgs-full-assets-indoor](https://github.com/Zhihao-Lai/3dgs-full-assets-indoor)
-
-- **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:07:35Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Full-resolution indoor Gaussian streaming assets
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Zhihao-Lai/3dgs-full-assets-indoor
-
-### [muhammedaliaka/hibrit-3d-yakala](https://github.com/muhammedaliaka/hibrit-3d-yakala)
-
-- **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:14:09Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Unified mobile Camera2 3D capture, LAN HTTPS/UDP receiver, FUSED ALIKED+LightGlue+COLMAP pipeline, patched restoration repos & Colab L4 3DGS notebooks
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/muhammedaliaka/hibrit-3d-yakala
-
-### [LyLyTM/c3splat-lab](https://github.com/LyLyTM/c3splat-lab)
-
-- **主题：** 压缩与轻量化
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T22:23:26Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Exact rational toy model of causal cross-view entropy conditioning for feed-forward 3DGS compression
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合评估Web、移动端、流传输、存储成本和LOD管线。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/LyLyTM/c3splat-lab
-
-### [TTAWDTT/Feedforward-Reconstruction](https://github.com/TTAWDTT/Feedforward-Reconstruction)
-
-- **主题：** 几何/材质/光照
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:50:20Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Feed-forward indoor 3D reconstruction with MapAnything, LiDAR-assisted geometry and 3D Gaussian Splatting
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 可用于提升表面、法线、材质、反射或重照明能力。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/TTAWDTT/Feedforward-Reconstruction
+- **局限：** 属于二次来源或社区线索，只能作为发现入口，必须回查论文、代码或官方公告。
 
 ### [sakorman/3dgs-mesh-compare](https://github.com/sakorman/3dgs-mesh-compare)
 
 - **主题：** 几何/材质/光照
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:46:48Z
+- **发布时间/更新时间：** 2026-12-30T01:45:16Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** 同一组真实照片，对比 3DGS 与传统 Stereo + Poisson Mesh 的重建效果、浏览器性能和资源成本。
 - **成熟度：** E1
@@ -409,7 +317,7 @@ item_count: 76
 
 - **主题：** 几何/材质/光照
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:11:02Z
+- **发布时间/更新时间：** 2026-12-30T08:18:54Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** A gaussian splatting / sdf physics sandbox
 - **成熟度：** E1
@@ -418,24 +326,24 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/cameornh/bardo
 
-### [veronicaflint/afterimage-shader](https://github.com/veronicaflint/afterimage-shader)
+### [rsasaki0109/visloc-rs](https://github.com/rsasaki0109/visloc-rs)
 
-- **主题：** 几何/材质/光照
+- **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:55:50Z
+- **发布时间/更新时间：** 2026-12-30T08:41:24Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** A real-time shader toolkit that brings Gaussian splat aesthetics and Kirlian-inspired electrical auras to traditional 3D geometry. Built for Unity, Unreal Engine 5, and WebGL with artist-friendly controls and interactive examples.
+- **核心内容：** SfM, MVS, visual-inertial SLAM, 3D Gaussian Splatting and map-based localization in Rust
 - **成熟度：** E1
 - **是否开源：** 是
-- **开发价值：** 可用于提升表面、法线、材质、反射或重照明能力。
+- **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/veronicaflint/afterimage-shader
+- **代码仓库：** https://github.com/rsasaki0109/visloc-rs
 
 ### [3D-Vision-World/awesome-NeRF-and-3DGS-SLAM](https://github.com/3D-Vision-World/awesome-NeRF-and-3DGS-SLAM)
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:24:11Z
+- **发布时间/更新时间：** 2026-12-30T07:19:28Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** A comprehensive list of Implicit Representations, NeRF and 3D Gaussian Splatting papers relating to SLAM/Robotics domain, including papers, videos, codes, and related websites
 - **成熟度：** E1
@@ -448,7 +356,7 @@ item_count: 76
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:29:06Z
+- **发布时间/更新时间：** 2026-12-30T03:38:23Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** RGBD-3DGS-SLAM is a monocular SLAM system leveraging 3D Gaussian Splatting (3DGS) for accurate point cloud and visual odometry estimation. By integrating neural networks, it estimates depth and camera intrinsics from RGB images alone, with optional support for additional camera information and depth maps.
 - **成熟度：** E1
@@ -457,24 +365,24 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/jagennath-hari/RGBD-3DGS-SLAM
 
-### [sou350121/Spatial-Intelligence-Handbook](https://github.com/sou350121/Spatial-Intelligence-Handbook)
+### [morishuz/adaptive-frame-extractor](https://github.com/morishuz/adaptive-frame-extractor)
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:46:23Z
+- **发布时间/更新时间：** 2026-12-30T04:13:02Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** 空間智能的跨 embodiment 手冊 —— 把 SLAM / VIO / 3D 表徵 / 感測器堆疊 / 部署坑 在 機械臂 / 無人機 / 自駕 / 人形 / 水下 之間橫向比較，底層共用 3DGS / VGGT / depth foundation。照見三冊 perception 端（VLA-Handbook + Physics-Controllable-Generation-Handbook 姊妹倉）。
+- **核心内容：** Adaptive video frame extraction for SfM, Gaussian Splatting, and photogrammetry.
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/sou350121/Spatial-Intelligence-Handbook
+- **代码仓库：** https://github.com/morishuz/adaptive-frame-extractor
 
 ### [Skeegan123/bloodspatial](https://github.com/Skeegan123/bloodspatial)
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:57:12Z
+- **发布时间/更新时间：** 2026-12-30T06:38:43Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Local 3D reconstruction and Gaussian splatting in Blood, with native dual-fisheye support, visual SLAM and a macOS viewer.
 - **成熟度：** E1
@@ -483,11 +391,37 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/Skeegan123/bloodspatial
 
+### [sou350121/Spatial-Intelligence-Handbook](https://github.com/sou350121/Spatial-Intelligence-Handbook)
+
+- **主题：** SLAM与重建
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T02:13:42Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** 空間智能的跨 embodiment 手冊 —— 把 SLAM / VIO / 3D 表徵 / 感測器堆疊 / 部署坑 在 機械臂 / 無人機 / 自駕 / 人形 / 水下 之間橫向比較，底層共用 3DGS / VGGT / depth foundation。照見三冊 perception 端（VLA-Handbook + Physics-Controllable-Generation-Handbook 姊妹倉）。
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/sou350121/Spatial-Intelligence-Handbook
+
+### [arthurlirui/AIRobotSim](https://github.com/arthurlirui/AIRobotSim)
+
+- **主题：** SLAM与重建
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T02:55:58Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** 3DGS reconstruction-based robot swarm/comm/interaction research platform
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/arthurlirui/AIRobotSim
+
 ### [koroltony/UCLA_Gateway_Plaza_3DGS](https://github.com/koroltony/UCLA_Gateway_Plaza_3DGS)
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:02:48Z
+- **发布时间/更新时间：** 2026-12-30T02:21:02Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** 3DGS Reconstruction of UCLA Gateway Plaza from unstaged outdoor scene video
 - **成熟度：** E1
@@ -500,7 +434,7 @@ item_count: 76
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:25:21Z
+- **发布时间/更新时间：** 2026-12-30T08:34:15Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** 近期活跃的GS相关仓库。
 - **成熟度：** E1
@@ -509,37 +443,37 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/ZhouYi109/3DGS-SLAM
 
-### [abhistorm/splat-agent-twinearth](https://github.com/abhistorm/splat-agent-twinearth)
+### [vishwagw/gym-pybullet-drones-camera](https://github.com/vishwagw/gym-pybullet-drones-camera)
 
 - **主题：** SLAM与重建
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:10:31Z
+- **发布时间/更新时间：** 2026-12-30T07:22:18Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Agentic AI for 3D Gaussian Splatting + real-world digital twins: multi-agent COLMAP/GLOMAP/QA pipeline, satellite orthomosaic + DEM + OSM 3D model, live dashboard
+- **核心内容：** osed onboard camera recording for gym-pybullet-drones: RGB frames with exact camera-to-world poses, pinhole intrinsics and metric depth, for visual odometry, SLAM, NeRF/3D Gaussian Splatting (3DGS) and world-model datasets.
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/abhistorm/splat-agent-twinearth
+- **代码仓库：** https://github.com/vishwagw/gym-pybullet-drones-camera
 
-### [ReSk1N/dust3r-pose-and-instantsplat-3dgs](https://github.com/ReSk1N/dust3r-pose-and-instantsplat-3dgs)
+### [aadyabubber/sparse-view-3dgs-depth-priors](https://github.com/aadyabubber/sparse-view-3dgs-depth-priors)
 
-- **主题：** SLAM与重建
+- **主题：** 少视角与前馈
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:14:58Z
+- **发布时间/更新时间：** 2026-12-30T08:13:12Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Wide-baseline and video-interpolated camera pose estimation with DUSt3R and sparse-view 3D Gaussian Splatting with InstantSplat
+- **核心内容：** With only 3 to 6 photos, 3D Gaussian Splatting falls apart, so I started it from depth estimates instead, which gave +2.03 dB PSNR at 6 views.
 - **成熟度：** E1
 - **是否开源：** 是
-- **开发价值：** 适合相机定位、在线建图、工程测绘和大场景重建验证。
+- **开发价值：** 适合减少采集成本、缩短建模周期或探索前馈式重建。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/ReSk1N/dust3r-pose-and-instantsplat-3dgs
+- **代码仓库：** https://github.com/aadyabubber/sparse-view-3dgs-depth-priors
 
 ### [fubukisama/GaussianSplattingWorkbench](https://github.com/fubukisama/GaussianSplattingWorkbench)
 
 - **主题：** 编辑与生成
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:43:57Z
+- **发布时间/更新时间：** 2026-12-30T05:21:01Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** A native Windows workbench for Gaussian Splatting, photogrammetry, and 3D scene editing.
 - **成熟度：** E1
@@ -552,7 +486,7 @@ item_count: 76
 
 - **主题：** 编辑与生成
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:31:05Z
+- **发布时间/更新时间：** 2026-12-30T06:14:00Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** AI-native, GPU-native 3D creation platform in Rust. SceneDB + ECS editor with GLB import, point clouds, and Gaussian splat viewport rendering.
 - **成熟度：** E1
@@ -561,11 +495,50 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/rsasaki0109/Create3D
 
+### [sandraschi/gaussiancraft](https://github.com/sandraschi/gaussiancraft)
+
+- **主题：** 编辑与生成
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T02:36:19Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Gaussian splatting viewer and editor: open, crop, clean up, merge and convert 3DGS files (PLY, SPZ) and render stills. Open source, Rust + wgpu.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于对象提取、语义分层、内容编辑和生成式资产工作流。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/sandraschi/gaussiancraft
+
+### [Mistale/gausswerk](https://github.com/Mistale/gausswerk)
+
+- **主题：** 编辑与生成
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T08:27:48Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** A modular toolbox for viewing, cleaning up and editing Gaussian splats
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于对象提取、语义分层、内容编辑和生成式资产工作流。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/Mistale/gausswerk
+
+### [bhubbard/lyra-rs](https://github.com/bhubbard/lyra-rs)
+
+- **主题：** 编辑与生成
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T06:06:54Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Pure Rust fork and high-performance engine for NVIDIA Project Lyra: Open Generative 3D World Models and Gaussian Splatting
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于对象提取、语义分层、内容编辑和生成式资产工作流。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/bhubbard/lyra-rs
+
 ### [colddsam/Aether](https://github.com/colddsam/Aether)
 
 - **主题：** 编辑与生成
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:58:37Z
+- **发布时间/更新时间：** 2026-12-30T04:45:21Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Modular cross-platform Rust game engine & wgpu editor with a 3D studio, GPU-driven renderer, 3DGS, physics, Rhai scripting, VM testing, and native MCP server.
 - **成熟度：** E1
@@ -574,37 +547,11 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/colddsam/Aether
 
-### [alestrami/ResearchAlert](https://github.com/alestrami/ResearchAlert)
-
-- **主题：** 编辑与生成
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T20:39:25Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Weekly Telegram digest of new papers on 3D Gaussian Splatting and 3D generation (arXiv + awesome-3DGS + Semantic Scholar)
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 可用于对象提取、语义分层、内容编辑和生成式资产工作流。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/alestrami/ResearchAlert
-
-### [manycoretech/aholo-viewer](https://github.com/manycoretech/aholo-viewer)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:12:02Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** A high performance 3DGS renderer
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/manycoretech/aholo-viewer
-
 ### [longxiang-ai/awesome-gaussians](https://github.com/longxiang-ai/awesome-gaussians)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T05:15:58Z
+- **发布时间/更新时间：** 2026-12-30T04:05:42Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** This repository tracks the latest advancements in 3D Gaussian Splatting from Arxiv, with daily automated updates. Stay up-to-date with cutting-edge research in this exciting field!
 - **成熟度：** E1
@@ -613,11 +560,63 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/longxiang-ai/awesome-gaussians
 
+### [nandometzger/metal-gauss](https://github.com/nandometzger/metal-gauss)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T08:31:27Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Metal-native differentiable 3D Gaussian Splatting for Apple Silicon: fused forward+backward rasterizer on PyTorch MPS, no CUDA anywhere.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/nandometzger/metal-gauss
+
+### [xgrids/LCC-Web-SDK](https://github.com/xgrids/LCC-Web-SDK)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T01:48:56Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** LCC Web SDK is a 3DGS (3D Gaussian Splatting) software development kit developed by XGRIDS for the Three.js and Cesium.js engines. The SDK encapsulates a series of functions related to rendering, ray casting, and other features and services.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/xgrids/LCC-Web-SDK
+
+### [affromero/splattie](https://github.com/affromero/splattie)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-29T23:43:11Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Generate rigged interactive 3D Gaussian assets for the web.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/affromero/splattie
+
+### [xinghuoQ/fitmirror](https://github.com/xinghuoQ/fitmirror)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T07:08:06Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** FitMirror Atelier — 浏览器端虚拟试衣与数字衣橱工作台：360° 动态试衣镜、WebGL 3DGS 高斯渲染、三维量体尺码、本地智能去背与 AB 分屏对比
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/xinghuoQ/fitmirror
+
 ### [Favio8/keepspace](https://github.com/Favio8/keepspace)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:35:48Z
+- **发布时间/更新时间：** 2026-12-30T03:45:36Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Open-source, local-first 3D Gaussian Splatting spatial memory album built to last a decade (Intel iGPU friendly + Android/Tablet offline viewer)
 - **成熟度：** E1
@@ -626,63 +625,141 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/Favio8/keepspace
 
-### [shlee929/virtual-village](https://github.com/shlee929/virtual-village)
+### [DisplayXR/displayxr-demo-gaussiansplat](https://github.com/DisplayXR/displayxr-demo-gaussiansplat)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:24:01Z
+- **发布时间/更新时间：** 2026-12-30T08:35:49Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Virtual village: 360/3DGS learning tour for Nepali Grade 2 (Tharu -> Nepali)
+- **核心内容：** DisplayXR demo — real-time 3D Gaussian Splatting viewer for glasses-free 3D displays (OpenXR + Vulkan, Windows & macOS).
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/shlee929/virtual-village
+- **代码仓库：** https://github.com/DisplayXR/displayxr-demo-gaussiansplat
 
-### [leo-frank/LocusGS_viewer](https://github.com/leo-frank/LocusGS_viewer)
+### [itswinther/valkeajoulu](https://github.com/itswinther/valkeajoulu)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T02:36:04Z
+- **发布时间/更新时间：** 2026-12-30T08:49:48Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Type the year you were born: was it a white Christmas in Helsinki? Old museum photos dissolve into a 3D Gaussian splat of Senate Square, with the snow measured that Christmas Eve. Runs on a phone.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/itswinther/valkeajoulu
+
+### [raymondlo84/video-to-3dgs](https://github.com/raymondlo84/video-to-3dgs)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T07:07:24Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Phone video → interactive 3D Gaussian Splatting. Torch-free (Brush/Rust+wgpu) pipeline + patched web viewer with byte-based download progress. Replicable: every stage has a verification gate.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/raymondlo84/video-to-3dgs
+
+### [Delee0209/SlangPy-3DGS-renderer](https://github.com/Delee0209/SlangPy-3DGS-renderer)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:39:10Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Real-time viewer for 3DGS scene (.ply) implemented in python with SlangPy and Slang shaders
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/Delee0209/SlangPy-3DGS-renderer
+
+### [Littlefish202306/Awesome-Watermarking-Code](https://github.com/Littlefish202306/Awesome-Watermarking-Code)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T00:53:30Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Curated collection of watermarking papers with open-source code (LLM, Image, Diffusion, Audio, Video, 3D/NeRF/3DGS, Model/Dataset) — interactive demos & weekly arXiv auto-tracking.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/Littlefish202306/Awesome-Watermarking-Code
+
+### [lorryjovens-hub/splat-card](https://github.com/lorryjovens-hub/splat-card)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T08:46:52Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** 单张图片 → 3D 高斯泼溅卡片：浏览器深度估计 + WebGL2 3DGS 渲染，可选 SHARP 后端输出百万级高斯
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/lorryjovens-hub/splat-card
+
+### [banjun/USD3DGS](https://github.com/banjun/USD3DGS)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T08:45:05Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** 3DGS USD file reader for RealityKit GaussianSplatComponent, and provides custom compatible 3DGS renderer for Simulator
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/banjun/USD3DGS
+
+### [ldphu1/3dgs-low-vram](https://github.com/ldphu1/3dgs-low-vram)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T07:57:11Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** 近期活跃的GS相关仓库。
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/leo-frank/LocusGS_viewer
+- **代码仓库：** https://github.com/ldphu1/3dgs-low-vram
 
-### [charter-worlds/charter-worlds](https://github.com/charter-worlds/charter-worlds)
+### [wanghaonan5555-stack/harbin-3d-landmarks](https://github.com/wanghaonan5555-stack/harbin-3d-landmarks)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:57:20Z
+- **发布时间/更新时间：** 2026-12-30T07:54:52Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Local-first 3DGS & Living Worlds studio — bake Apache-2.0 rooms locally or on Colab, author standees, props, combat, quests, saves & -18 LUFS voices, publish a sub-27 KiB Web Player, and export Godot 4, Unity 6, UE5 & glTF packs
+- **核心内容：** 哈尔滨双地标（哈尔滨大剧院 & 圣索菲亚教堂）3DGS 移动端自适应展示
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/charter-worlds/charter-worlds
+- **代码仓库：** https://github.com/wanghaonan5555-stack/harbin-3d-landmarks
 
-### [rohan836/RJC-library-3d](https://github.com/rohan836/RJC-library-3d)
+### [vats1126/3droom-](https://github.com/vats1126/3droom-)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:53:26Z
+- **发布时间/更新时间：** 2026-12-30T07:39:59Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Interactive 3D CAD & Gaussian Splat preview viewer for R. J. Chavre School Library (32 numbered racks, search, walking route guidance, and reading hall).
+- **核心内容：** Turn any room or corridor into a walkable 3D Gaussian Splat from a standard phone RGB camera (no LiDAR, no ARCore) — Colab T4 + Brush + Three.js Spark
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/rohan836/RJC-library-3d
+- **代码仓库：** https://github.com/vats1126/3droom-
 
 ### [OnourImpram/tria-rs](https://github.com/OnourImpram/tria-rs)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:43:28Z
+- **发布时间/更新时间：** 2026-12-30T07:34:56Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Pure-Rust 3D engine and WebGPU/WASM renderer built as a modern alternative to Three.js (zero first-party unsafe, PBR, CSM, IBL, physics, 3DGS, shader graph)
 - **成熟度：** E1
@@ -691,128 +768,24 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/OnourImpram/tria-rs
 
-### [AndriiShramko/shramko-gigasplat](https://github.com/AndriiShramko/shramko-gigasplat)
+### [TheSpy/open-vilnius-3d](https://github.com/TheSpy/open-vilnius-3d)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:23:21Z
+- **发布时间/更新时间：** 2026-12-30T07:16:58Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Detail where people look: open-source orchestrator for huge, detail-controlled 3D Gaussian Splatting worlds from one image, photos or a 3DGS scan via the World Labs Atlas API and Blender. Camera planner, checks of every generated view, budget-safe batches, PLY/SPZ/SOG/RAD. Early: first real runs done, no finished world yet.
+- **核心内容：** Open-source 3D Vilnius pilot: DuckDB/GeoParquet urban base + BYO-compute phone-to-3DGS (.spz) Colab pipeline + MapLibre/SparkJS viewer
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/AndriiShramko/shramko-gigasplat
-
-### [mingxian9527/harmonyos7-splatatlas](https://github.com/mingxian9527/harmonyos7-splatatlas)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:00:18Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** HarmonyOS 7 3DGS 端侧重建界面示例：重建进度、高斯点云与端侧耗时
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/mingxian9527/harmonyos7-splatatlas
-
-### [CypressLi01/CypressLi01.github.io](https://github.com/CypressLi01/CypressLi01.github.io)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:49:27Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Changbai Li | PhD student at Beihang University researching 3D Gaussian Splatting and embodied intelligence (VLA and WAM).
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/CypressLi01/CypressLi01.github.io
-
-### [ambbasa/clawmancer](https://github.com/ambbasa/clawmancer)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:23:27Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Clawmancer — 3D Pixel-Art Gaussian Splat Claw Machine x Auto-Battler Defense
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/ambbasa/clawmancer
-
-### [wyf5200/edgelivo-gs](https://github.com/wyf5200/edgelivo-gs)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T05:33:14Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** EdgeLIVO-GS: Real-Time Outdoor LiDAR-Inertial-Visual Gaussian Splatting (Project Page)
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/wyf5200/edgelivo-gs
-
-### [tritruongarch/verdant-twin-towers-3dgs](https://github.com/tritruongarch/verdant-twin-towers-3dgs)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:50:46Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** 近期活跃的GS相关仓库。
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/tritruongarch/verdant-twin-towers-3dgs
-
-### [tritruongarch/tritruongarch.github.io](https://github.com/tritruongarch/tritruongarch.github.io)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:39:43Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Main portfolio — TristanArchDigitalAI · Eco Architecture, 3D Visualisation, AI Creative, 3D Gaussian Splatting
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/tritruongarch/tritruongarch.github.io
-
-### [UCR-CISL/SplatAnywhere](https://github.com/UCR-CISL/SplatAnywhere)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:39:15Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** [ICLR 2027] SplatAnywhere: 3D Gaussian Splatting from Sparse and Inconsistent Street Panoramas
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/UCR-CISL/SplatAnywhere
-
-### [caimingjie4-sudo/splat-clearance](https://github.com/caimingjie4-sudo/splat-clearance)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T04:10:23Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** Measure moving body clearance in calibrated 3D Gaussian splat scenes and replay the closest moment offline.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/caimingjie4-sudo/splat-clearance
+- **代码仓库：** https://github.com/TheSpy/open-vilnius-3d
 
 ### [Archerkattri/Archerkattri](https://github.com/Archerkattri/Archerkattri)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T03:37:01Z
+- **发布时间/更新时间：** 2026-12-30T07:15:33Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** Research portfolio — certified/calibrated ML systems: 3DGS confidence (AURA), splat registration (splatreg), certified planning (CERT-FLOW), diffusion caching (HiCache++), robot action-interface adaptation (ActionShift/ActionABI)
 - **成熟度：** E1
@@ -821,50 +794,24 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/Archerkattri/Archerkattri
 
-### [rogerfan48/3DGS-rendering](https://github.com/rogerfan48/3DGS-rendering)
+### [dengyangyan0210/CrabCity-SortieGS](https://github.com/dengyangyan0210/CrabCity-SortieGS)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T02:12:54Z
+- **发布时间/更新时间：** 2026-12-30T06:54:40Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Fast 3D Gaussian Splatting Rendering on a Single GPU
+- **核心内容：** CrabCity UAV and airborne LiDAR benchmark for incremental aerial 3D Gaussian Splatting. SortieGS uses depth-guided seeding, closed-form plasticity gating and Chrono-Solar.
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/rogerfan48/3DGS-rendering
-
-### [verylowfreq/easy3dgs_webapp](https://github.com/verylowfreq/easy3dgs_webapp)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T00:56:01Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** スマホ動画から 3DGS を作るための Spirula Studio のコマンドを組み立てる Web ページ（試作・非公式）
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/verylowfreq/easy3dgs_webapp
-
-### [kazu107/3dgs-viewer](https://github.com/kazu107/3dgs-viewer)
-
-- **主题：** 实时渲染与展示
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T00:32:31Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** 近期活跃的GS相关仓库。
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/kazu107/3dgs-viewer
+- **代码仓库：** https://github.com/dengyangyan0210/CrabCity-SortieGS
 
 ### [raymondlo84/bear-xmas-3d](https://github.com/raymondlo84/bear-xmas-3d)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T00:14:51Z
+- **发布时间/更新时间：** 2026-12-30T06:43:32Z
 - **更新判定：** 新项目/近期活跃
 - **核心内容：** iPhone video -> 3D Gaussian Splat scene + headless-WebGL flythrough capture (bear-xmas job): pipeline scripts, QA evidence, replication guide
 - **成熟度：** E1
@@ -873,157 +820,197 @@ item_count: 76
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
 - **代码仓库：** https://github.com/raymondlo84/bear-xmas-3d
 
-### [meu-bot-modulos/meu-bot-video-generativo](https://github.com/meu-bot-modulos/meu-bot-video-generativo)
+### [charter-worlds/charter-worlds](https://github.com/charter-worlds/charter-worlds)
 
 - **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T21:59:01Z
+- **发布时间/更新时间：** 2026-12-30T06:30:42Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Vídeo generativo do meu-bot: um vídeo a partir de uma frase, gerado por código (3DGS, ASCII, pixel art, combinado e sprite stacking). Instale colando o link em Módulos.
+- **核心内容：** Local-first 3DGS & Living Worlds studio — bake Apache-2.0 rooms locally or on Colab, author standees, props, combat, quests, saves & -18 LUFS voices, publish a sub-27 KiB Web Player, and export Godot 4, Unity 6, UE5 & glTF packs
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/meu-bot-modulos/meu-bot-video-generativo
+- **代码仓库：** https://github.com/charter-worlds/charter-worlds
 
-### [Abhigyan-Mohanty/splatinator-rs](https://github.com/Abhigyan-Mohanty/splatinator-rs)
+### [caballerodelespejo123-netizen/ToolsPortal](https://github.com/caballerodelespejo123-netizen/ToolsPortal)
 
-- **主题：** GPU与加速实现
+- **主题：** 实时渲染与展示
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:32:46Z
+- **发布时间/更新时间：** 2026-12-30T06:09:38Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** Video or photos to a Gaussian splat, in Rust, tuned for small NVIDIA GPUs on Linux. The original Python/Windows GUI is on the python branch.
+- **核心内容：** 独立桌面与跨端软件交互展台 — WebGL 3DGS 高斯泼溅粒子背景 + 3D 浮雕 Bento 展台（纯静态零构建）
 - **成熟度：** E1
 - **是否开源：** 是
-- **开发价值：** 适合在现有训练或渲染链路中直接做内核级基准。
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Abhigyan-Mohanty/splatinator-rs
+- **代码仓库：** https://github.com/caballerodelespejo123-netizen/ToolsPortal
 
-### [kennyfs/toyosato-3dgs](https://github.com/kennyfs/toyosato-3dgs)
+### [tritruongarch/tritruongarch.github.io](https://github.com/tritruongarch/tritruongarch.github.io)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T05:08:21Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Main portfolio — TristanArchDigitalAI · Eco Architecture, 3D Visualisation, AI Creative, 3D Gaussian Splatting
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/tritruongarch/tritruongarch.github.io
+
+### [jammych/SplatViewer](https://github.com/jammych/SplatViewer)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:56:35Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** A 3D Gaussian splatting viewer in WebGPU, TypeScript and WGSL. A learning exercise: I write the GPU shaders by hand, while Claude (AI) takes care of the rest.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/jammych/SplatViewer
+
+### [anotherlongname/splat-viewer](https://github.com/anotherlongname/splat-viewer)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:14:41Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Gaussian splat viewer for VR headsets that works offline
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/anotherlongname/splat-viewer
+
+### [llg84/gsphoto](https://github.com/llg84/gsphoto)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:10:55Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** GS相片 · Splat Photo — PICO 全空间 3DGS 照片应用（端侧 SHARP 推理 + 空间交互）
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/llg84/gsphoto
+
+### [gamail767yo-a11y/splat-passport](https://github.com/gamail767yo-a11y/splat-passport)
+
+- **主题：** 实时渲染与展示
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-29T18:36:50Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Compare local 3D Gaussian splat PLY files across Three.js and PlayCanvas renderers using reproducible browser evidence. TypeScript tooling.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 适合Web、移动端、VR/AR与实时Viewer的性能验证。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/gamail767yo-a11y/splat-passport
+
+### [kgomez4734/sidefx-houdini-20-5](https://github.com/kgomez4734/sidefx-houdini-20-5)
+
+- **主题：** 工业产品与平台
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-29T22:18:56Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** Builds procedural 3D simulations and VFX pipelines with node-based workflows in the Windows release of Sidefx Houdini 20 5.
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于判断产品集成、交互体验和商业化成熟度。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/kgomez4734/sidefx-houdini-20-5
+
+### [Kousei0329/HALO-GS](https://github.com/Kousei0329/HALO-GS)
+
+- **主题：** 工业产品与平台
+- **来源：** GitHub Search
+- **发布时间/更新时间：** 2026-12-30T04:46:40Z
+- **更新判定：** 新项目/近期活跃
+- **核心内容：** HALO-GS: Entropy Coding of 3D Gaussian Splatting with Neighboring-Anchor Context Complementing the Hash Grid (code to be released upon acceptance)
+- **成熟度：** E1
+- **是否开源：** 是
+- **开发价值：** 可用于判断产品集成、交互体验和商业化成熟度。
+- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/Kousei0329/HALO-GS
+
+### [astrofra/splat-workbench](https://github.com/astrofra/splat-workbench)
 
 - **主题：** 其他
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T18:31:32Z
+- **发布时间/更新时间：** 2026-12-30T08:07:48Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** People-free 3D Gaussian Splatting walk-throughs of old Japanese school buildings, from 360° video (Insta360 ONE X2, DJI Osmo 360)
+- **核心内容：** Gaussian Splat Workbench
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 作为相邻技术线索进入持续跟踪池。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/kennyfs/toyosato-3dgs
+- **代码仓库：** https://github.com/astrofra/splat-workbench
 
-### [MapMindAI/EasyGaussianSplatting](https://github.com/MapMindAI/EasyGaussianSplatting)
+### [pietmas/3DGS-DEC](https://github.com/pietmas/3DGS-DEC)
 
 - **主题：** 其他
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:50:50Z
+- **发布时间/更新时间：** 2026-12-30T07:40:47Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** From insta360/DJI to Gaussian Splatting Easy and Direct
+- **核心内容：** 近期活跃的GS相关仓库。
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 作为相邻技术线索进入持续跟踪池。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/MapMindAI/EasyGaussianSplatting
+- **代码仓库：** https://github.com/pietmas/3DGS-DEC
 
-### [Vaessenlu/splat-kamera](https://github.com/Vaessenlu/splat-kamera)
+### [qwer10029/SplatLab](https://github.com/qwer10029/SplatLab)
 
 - **主题：** 其他
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T08:58:43Z
+- **发布时间/更新时间：** 2026-12-30T07:37:57Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** iPhone-App zum Fotografieren für Gaussian Splatting: feste Kameraeinstellungen, 48-MP-RAW, Fotopositionen im Raum
+- **核心内容：** 基于 3DGS 的虚实融合机器狗导航仿真 · Browser-based ground navigation, mixed reality replay, and reproducible experiments
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 作为相邻技术线索进入持续跟踪池。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Vaessenlu/splat-kamera
+- **代码仓库：** https://github.com/qwer10029/SplatLab
 
-### [zupersun/splat](https://github.com/zupersun/splat)
+### [enhansome/enhansome-3dgs](https://github.com/enhansome/enhansome-3dgs)
 
 - **主题：** 其他
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T07:21:18Z
+- **发布时间/更新时间：** 2026-12-30T04:01:10Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** gaussian splat your favourite objects
+- **核心内容：** 近期活跃的GS相关仓库。
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 作为相邻技术线索进入持续跟踪池。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/zupersun/splat
+- **代码仓库：** https://github.com/enhansome/enhansome-3dgs
 
-### [Mugen3DDev/3dgs-interactive-visual-content](https://github.com/Mugen3DDev/3dgs-interactive-visual-content)
+### [Deeps-Touch/worldwalk-3d-map](https://github.com/Deeps-Touch/worldwalk-3d-map)
 
 - **主题：** 其他
 - **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T06:50:15Z
+- **发布时间/更新时间：** 2026-12-29T22:08:12Z
 - **更新判定：** 新项目/近期活跃
-- **核心内容：** A technical perspective on 3D Gaussian Splatting for interactive visual
+- **核心内容：** 地球仪 + 3D 城市 + 街景 + 3DGS 交互地图：可行性评估、操作流程、手机长图与制作教程
 - **成熟度：** E1
 - **是否开源：** 是
 - **开发价值：** 作为相邻技术线索进入持续跟踪池。
 - **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/Mugen3DDev/3dgs-interactive-visual-content
-
-### [changlin312/changlin312.github.io](https://github.com/changlin312/changlin312.github.io)
-
-- **主题：** 其他
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-29T05:05:17Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** 刘长麟 · AI 创意设计师综合作品集（Blender 3D / AIGC / 3DGS / Vibe Coding）
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 作为相邻技术线索进入持续跟踪池。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/changlin312/changlin312.github.io
-
-### [virtual-merri/3DGS_Geolocator](https://github.com/virtual-merri/3DGS_Geolocator)
-
-- **主题：** 其他
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T21:53:13Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** A tool to roughly geolocate 3DGS scans by picking control points on the splat and on a map.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 作为相邻技术线索进入持续跟踪池。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/virtual-merri/3DGS_Geolocator
-
-### [navgeocom/splathub](https://github.com/navgeocom/splathub)
-
-- **主题：** 其他
-- **来源：** GitHub Search
-- **发布时间/更新时间：** 2026-12-28T18:17:03Z
-- **更新判定：** 新项目/近期活跃
-- **核心内容：** SplatHub by NAVGEOCOM | 3D Gaussian Splatting (3DGS) and BIM in the browser. User guides, camera links, file formats and videos in English and Russian.
-- **成熟度：** E1
-- **是否开源：** 是
-- **开发价值：** 作为相邻技术线索进入持续跟踪池。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
-- **代码仓库：** https://github.com/navgeocom/splathub
-
-### [RhynoWu/celltower-top-3dgs](https://huggingface.co/spaces/RhynoWu/celltower-top-3dgs)
-
-- **主题：** 其他
-- **来源：** Hugging Face 交互演示
-- **发布时间/更新时间：** 2026-12-28T12:07:55Z
-- **更新判定：** 交互演示更新
-- **核心内容：** 近期更新的交互演示；标签：static, region:us。
-- **成熟度：** E1
-- **是否开源：** 以页面许可为准
-- **开发价值：** 作为相邻技术线索进入持续跟踪池。
-- **局限：** 近期活跃或可演示不代表工程稳定，应核对许可、测试、维护者活跃度和可复现性。
+- **代码仓库：** https://github.com/Deeps-Touch/worldwalk-3d-map
 
 ## 数据源状态
 
 | 数据源 | 状态 |
 |---|---|
 | arXiv | ok: 5 |
-| GitHub | ok: 70 |
-| Hugging Face | ok: 1 |
+| GitHub | ok: 69 |
+| Hugging Face | ok: 0 |
 | Reddit | degraded: HTTPError: HTTP Error 403: Blocked |
-| Bing News | ok: 0 |
+| Bing News | ok: 2 |
 | 模型综合研判 | skipped: 未配置兼容 OpenAI 的模型提供方 |
 | 论文原文 | ok: 5/5 |
 
